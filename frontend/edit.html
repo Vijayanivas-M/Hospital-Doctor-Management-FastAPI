@@ -1,0 +1,64 @@
+ <!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor Details</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Edit Doctor Profile</h1>
+        <p>Updating record for ID #{{ doctor.id }}</p>
+    </header>
+
+    <div class="card">
+        <form method="post" action="/update/{{ doctor.id }}">
+            <div class="form-group">
+                <label for="name">Doctor Name</label>
+                <input type="text" id="name" name="name" value="{{ doctor.name }}" readonly minlength="3" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="specialization">Specialization</label>
+                <input type="text" id="specialization" name="specialization" value="{{ doctor.specialization }}" readonly minlength="3" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Experience (Years)</label>
+                <input type="number" id="experience" name="experience" value="{{ doctor.experience }}" min="2" required>
+            </div>
+
+            <div class="form-group">
+                <label for="consultation_fee">Consultation Fee (₹)</label>
+                <input type="number" id="consultation_fee" name="consultation_fee" value="{{ doctor.consultation_fee }}" min="300" max="2000" step="any" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" value="{{ doctor.email }}" readonly required>
+            </div>
+
+            <div class="form-group">
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability" required>
+                    <option value="Available" {% if doctor.availability == 'Available' %}selected{% endif %}>Available</option>
+                    <option value="Busy" {% if doctor.availability == 'Busy' %}selected{% endif %}>Busy</option>
+                    <option value="On Leave" {% if doctor.availability == 'On Leave' %}selected{% endif %}>On Leave</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                <button type="submit">Update Doctor</button>
+                <a href="/view" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>Hospital Portal &bull; FastAPI + MySQL</footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management System - Register</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Doctor Management System</h1>
+        <p>Register a new doctor into the Hospital directory</p>
+    </header>
+
+    <div class="card">
+        <form method="post" action="/doctors">
+            <div class="form-group">
+                <label for="name">Doctor Name</label>
+                <input type="text" id="name" name="name" minlength="3" maxlength="50" placeholder="e.g., Dr. Karthik Subramanian" required>
+            </div>
+
+            <div class="form-group">
+                <label for="specialization">Specialization</label>
+                <input type="text" id="specialization" name="specialization" minlength="3" maxlength="50" placeholder="e.g., Cardiology" required>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Experience (Years)</label>
+                <input type="number" id="experience" name="experience" min="2" placeholder="Minimum 2 years" required>
+            </div>
+
+            <div class="form-group">
+                <label for="consultation_fee">Consultation Fee (₹)</label>
+                <input type="number" id="consultation_fee" name="consultation_fee" min="300" max="2000" step="any" placeholder="300 - 2000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="doctor@hospital.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability" required>
+                    <option value="Available">Available</option>
+                    <option value="Busy">Busy</option>
+                    <option value="On Leave">On Leave</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                <button type="submit">Register Doctor</button>
+                <a href="/view" class="btn btn-secondary">View All Doctors</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>Hospital Portal &bull; FastAPI + MySQL</footer>
+</div>
+
+</body>
+</html>

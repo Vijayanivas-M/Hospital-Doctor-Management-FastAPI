@@ -1,0 +1,366 @@
+/* Hospital Doctor Management System - Refined Medical Violet Theme */
+:root {
+    --primary: #7c3aed;
+    --primary-hover: #6d28d9;
+    --primary-soft: #f3e8ff;
+    --primary-ring: rgba(124, 58, 237, 0.18);
+
+    --bg: #f6f5fb;
+    --surface: #ffffff;
+    --surface-subtle: #faf9fe;
+
+    --text: #1e1b2e;
+    --text-secondary: #5b5572;
+    --text-muted: #8b85a1;
+
+    --border: #e4dff2;
+    --border-strong: #d0c7e8;
+
+    --danger: #e11d48;
+    --danger-hover: #be123c;
+    --danger-soft: #fff1f2;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 3px rgba(30, 27, 46, 0.05), 0 1px 2px rgba(30, 27, 46, 0.03);
+    --shadow-md: 0 10px 30px -5px rgba(76, 29, 149, 0.08), 0 4px 12px -2px rgba(30, 27, 46, 0.04);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(at 50% 0%, #ede9fe 0px, transparent 55%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: min(1080px, 100%);
+    margin: 0 auto;
+}
+
+/* Header Banner */
+header {
+    position: relative;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 60%, #5b21b6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+header p {
+    margin: 0;
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Card Surface */
+.card {
+    padding: 28px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+/* Form Layout & Controls */
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+form > div:last-child {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    height: 44px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14.5px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    outline: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:hover:not([readonly]),
+select:hover {
+    border-color: #a78bfa;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3.5px var(--primary-ring);
+}
+
+input[readonly] {
+    background-color: var(--surface-subtle);
+    border-color: var(--border);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+select {
+    appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b5572' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+}
+
+/* Buttons */
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    background-color: var(--primary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.22);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    color: var(--primary);
+    background-color: var(--primary-soft);
+    border-color: #ddd6fe;
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    color: #ffffff;
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-danger {
+    color: var(--danger);
+    background-color: var(--danger-soft);
+    border-color: #fecdd3;
+    box-shadow: none;
+}
+
+.btn-danger:hover {
+    color: #ffffff;
+    background-color: var(--danger);
+    border-color: var(--danger);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
+/* Directory Top Bar & Inline Row Actions */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-cell form {
+    display: inline-flex;
+    grid-template-columns: none;
+    gap: 0;
+}
+
+.action-cell form > div:last-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.action-cell .btn,
+.action-cell button {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 13px;
+}
+
+/* Data Table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    background-color: var(--primary);
+}
+
+td {
+    font-size: 14px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+td:first-child {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--surface-subtle);
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: var(--primary-soft);
+}
+
+/* Footer */
+footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 720px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    header {
+        padding: 24px 18px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 20px 16px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
